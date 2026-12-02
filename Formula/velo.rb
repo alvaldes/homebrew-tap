@@ -1,4 +1,4 @@
-# Written by update.sh from the checksums of the v1.5.0 release. Do not edit
+# Written by update.sh from the checksums of the v1.6.0 release. Do not edit
 # by hand: the next release overwrites it.
 class Velo < Formula
   desc "Terminal music player in one binary: gapless, radio, no daemon"
@@ -7,23 +7,23 @@ class Velo < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/alvaldes/velo/releases/download/v1.5.0/velo-v1.5.0-aarch64-apple-darwin.tar.gz"
-      sha256 "98203190edd46866f2b95f5a9fe620a7ae388aea0dd240cc69b152b483c43a93"
+      url "https://github.com/alvaldes/velo/releases/download/v1.6.0/velo-v1.6.0-aarch64-apple-darwin.tar.gz"
+      sha256 "015a7dc12ddc1dc40c96986f6b06747944ecaa109989f44f27d1721132c673c6"
     end
     on_intel do
-      url "https://github.com/alvaldes/velo/releases/download/v1.5.0/velo-v1.5.0-x86_64-apple-darwin.tar.gz"
-      sha256 "c660ccf06751cf7a076610291bf907f8a6429f776f50b1f63df7055b1e3ada1d"
+      url "https://github.com/alvaldes/velo/releases/download/v1.6.0/velo-v1.6.0-x86_64-apple-darwin.tar.gz"
+      sha256 "e49c17d2e942edb7658289e69b3e4d26e27254881b13f687ee8a133319615455"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/alvaldes/velo/releases/download/v1.5.0/velo-v1.5.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "d7816f997540fbb74e116f42b95523d26346f6f39e58817e059cea087b12a81c"
+      url "https://github.com/alvaldes/velo/releases/download/v1.6.0/velo-v1.6.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "5639df69234af120a40d14bbaf4eaff26686057cd7a0883aa7c4a7078febb023"
     end
     on_intel do
-      url "https://github.com/alvaldes/velo/releases/download/v1.5.0/velo-v1.5.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "f0534ca611f37306da4fb0ec22a5e077ea6238eb034c2b33c4d311cf389e0fb0"
+      url "https://github.com/alvaldes/velo/releases/download/v1.6.0/velo-v1.6.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "591ea50bfc21febcb54bb6e008972dd89c07b93170bfc7b600994f3f6a784e4a"
     end
   end
 
