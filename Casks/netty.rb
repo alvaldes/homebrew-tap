@@ -1,6 +1,6 @@
 cask "netty" do
-  version "1.1.0"
-  sha256 "fe7d24d5ecd47c5a335fa1da95645bb1df9b09117d444d9b8cbbcb48b47adf60"
+  version "1.2.0"
+  sha256 "6a8ddf59ad4ba5d98179c70fa0d629988abb21efc526c5adc50e2cde247a96bd"
 
   url "https://github.com/alvaldes/netty/releases/download/v#{version}/Netty.dmg"
   name "Netty"
