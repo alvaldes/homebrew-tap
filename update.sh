@@ -18,10 +18,18 @@ fail() {
 
 cd "$(dirname "$0")"
 
+# GitHub answers a 5xx or times out now and then. curl's --retry covers those
+# (and 408/429) but not a 404, which is a real answer.
+get() {
+  curl --retry 3 --retry-delay 5 "$@"
+}
+
 if [ $# -ge 1 ]; then
   tag=$1
+  explicit=yes
 else
-  url=$(curl -fsSLI -o /dev/null -w '%{url_effective}' "https://github.com/$REPO/releases/latest") ||
+  explicit=no
+  url=$(get -fsSLI -o /dev/null -w '%{url_effective}' "https://github.com/$REPO/releases/latest") ||
     fail "could not reach github.com"
   tag=${url##*/}
 fi
@@ -31,17 +39,36 @@ case "$tag" in
 esac
 
 # The checksum of each archive, as CI published it beside the archive. A
-# release still being built is missing some: stop without touching anything.
+# release still being built is missing some (a 404): stop without touching
+# anything. Any other failure is an error. sum_of returns 3 for a 404.
+body=$(mktemp)
+trap 'rm -f "$body"' EXIT
+
 sum_of() {
-  line=$(curl -fsSL "https://github.com/$REPO/releases/download/$tag/velo-$tag-$1.tar.gz.sha256") ||
-    fail "$tag has no checksum for $1 yet"
+  status=$(get -sSL -o "$body" -w '%{http_code}' "https://github.com/$REPO/releases/download/$tag/velo-$tag-$1.tar.gz.sha256") ||
+    fail "could not download the checksum for $1 of $tag"
+  case "$status" in
+    200) ;;
+    404) exit 3 ;;
+    *) fail "the checksum for $1 of $tag answered HTTP $status" ;;
+  esac
+  line=$(head -n 1 "$body")
   sum=${line%% *}
   [ ${#sum} -eq 64 ] || fail "the checksum for $1 is not a sha256"
   echo "$sum"
 }
 
 for target in $TARGETS; do
-  sum=$(sum_of "$target")
+  rc=0
+  sum=$(sum_of "$target") || rc=$?
+  if [ "$rc" -eq 3 ]; then
+    # The latest release is still being built: a later run picks it up.
+    # A tag given by hand has to exist, so that one stays an error.
+    [ "$explicit" = yes ] && fail "$tag has no checksum for $target"
+    echo "update: $tag has no checksum for $target yet; the formula stays as it is"
+    exit 0
+  fi
+  [ "$rc" -eq 0 ] || exit "$rc"
   case "$target" in
     aarch64-apple-darwin) mac_arm=$sum ;;
     x86_64-apple-darwin) mac_intel=$sum ;;
