@@ -2,7 +2,7 @@ cask "stare" do
   version "1.0.0"
   # Placeholder: Scripts/release.sh --upload replaces this line with the real
   # sha256 of dist/Stare.dmg. Until then this seed file is not installable.
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "86e80893a0aa6bb9022af89afafbd0e9187be17570342f01a4e9d6078262fe36"
 
   url "https://github.com/alvaldes/stare/releases/download/v#{version}/Stare.dmg"
   name "Stare"
