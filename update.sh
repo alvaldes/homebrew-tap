@@ -18,10 +18,11 @@ fail() {
 
 cd "$(dirname "$0")"
 
-# GitHub answers a 5xx or times out now and then. curl's --retry covers those
-# (and 408/429) but not a 404, which is a real answer.
+# GitHub answers a 5xx, times out or refuses the connection now and then.
+# curl's --retry covers those (408/429 too; --retry-connrefused adds the
+# refused connection) but not a 404, which is a real answer.
 get() {
-  curl --retry 3 --retry-delay 5 "$@"
+  curl --retry 3 --retry-delay 5 --retry-connrefused "$@"
 }
 
 if [ $# -ge 1 ]; then
